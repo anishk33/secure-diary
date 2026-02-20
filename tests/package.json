@@ -1,0 +1,21 @@
+{
+  "name": "tests",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "test": "playwright test",
+    "test:unit": "jest",
+    "test:e2e": "playwright test",
+    "type-check": "tsc --noEmit",
+    "lint": "echo 'No linting for tests yet'"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.1",
+    "@types/jest": "^29.5.14",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.5",
+    "typescript": "^5.9.3"
+  }
+}

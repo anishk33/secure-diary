@@ -1,0 +1,817 @@
+{
+  "title": "Secure Privacy-First Digital Diary Application",
+  "description": "A secure, privacy-first personal digital diary web application with local-first storage, optional end-to-end encrypted cloud sync, rich-text editing, offline support, and comprehensive security features. The application prioritizes user privacy with client-side encryption, never storing unencrypted content on the server.",
+  "tech_stack": {
+    "frontend": {
+      "framework": "React 18",
+      "language": "TypeScript",
+      "build_tool": "Vite",
+      "editor": "TipTap (ProseMirror-based)",
+      "local_storage": "Dexie (IndexedDB wrapper)",
+      "state_management": "Zustand or React Context",
+      "crypto": "Web Crypto API + argon2-browser",
+      "image_compression": "browser-image-compression",
+      "http_client": "axios or fetch wrapper"
+    },
+    "backend": {
+      "runtime": "Node.js",
+      "framework": "Express",
+      "language": "TypeScript",
+      "database": "PostgreSQL (production), SQLite (local dev option)",
+      "object_storage": "MinIO (local dev), S3-compatible (production)",
+      "auth": "JWT (jsonwebtoken)",
+      "password_hashing": "bcrypt",
+      "rate_limiting": "express-rate-limit",
+      "file_uploads": "multer"
+    },
+    "testing": {
+      "unit_integration": "Jest",
+      "e2e": "Playwright",
+      "api_testing": "supertest"
+    },
+    "ci_cd": {
+      "platform": "GitHub Actions"
+    },
+    "deployment": {
+      "containers": "Docker",
+      "orchestration": "docker-compose (dev), Helm chart or cloud configs (prod)"
+    }
+  },
+  "features": {
+    "user_accounts": {
+      "email_password": {
+        "signup": true,
+        "signin": true,
+        "password_reset": true,
+        "password_strength_meter": true,
+        "minimum_length": 12,
+        "entropy_check": true
+      },
+      "passwordless": {
+        "enabled": true,
+        "method": "one-time code via email"
+      },
+      "account_types": [
+        "local-only (no server storage)",
+        "cloud (encrypted sync)"
+      ]
+    },
+    "diary_entries": {
+      "crud": true,
+      "rich_text_editor": {
+        "formatting": ["bold", "italic", "lists", "headings", "links"],
+        "markdown_mode": true,
+        "live_preview": true
+      },
+      "tagging": true,
+      "search": {
+        "type": "full-text",
+        "scope": "local IndexedDB"
+      },
+      "filters": ["date_range", "tag"],
+      "metadata": {
+        "timestamps": ["created_at", "updated_at"],
+        "mood_emoji": true,
+        "location": "manual entry",
+        "word_count": true
+      },
+      "version_history": {
+        "enabled": true,
+        "restore_previous": true
+      }
+    },
+    "privacy_encryption": {
+      "local_first": {
+        "storage": "IndexedDB",
+        "encrypted_export": "JSON format",
+        "encrypted_import": true
+      },
+      "cloud_sync": {
+        "enabled": "optional",
+        "encryption": "end-to-end (E2EE)",
+        "key_management": "client-side only",
+        "server_storage": "ciphertext only"
+      },
+      "key_derivation": {
+        "algorithm": "scrypt",
+        "location": "client-side",
+        "salt": "per-user, randomly generated",
+        "never_stored_plaintext": true
+      },
+      "recovery": {
+        "recovery_passphrase": "optional",
+        "warning": "irrecoverable if passphrase lost"
+      }
+    },
+    "sync_backend": {
+      "api_type": "RESTful",
+      "protocol": "HTTPS",
+      "authentication": "JWT",
+      "token_lifetime": "short-lived",
+      "refresh_tokens": {
+        "storage": "HttpOnly cookies or secure storage",
+        "rotation": true
+      },
+      "server_storage": {
+        "content": "encrypted blobs only",
+        "metadata": "non-identifying (timestamps, size)",
+        "tags": "encrypted or hashed"
+      },
+      "rate_limiting": true,
+      "brute_force_protection": true
+    },
+    "attachments": {
+      "supported_types": ["images"],
+      "client_side_compression": true,
+      "image_resizing": true,
+      "storage": {
+        "local": "IndexedDB",
+        "cloud": "encrypted in object storage"
+      },
+      "max_size": "configurable",
+      "file_validation": true
+    },
+    "offline_first": {
+      "offline_read_write": true,
+      "change_queue": true,
+      "sync_when_online": true,
+      "conflict_resolution": {
+        "default": "last-write-wins",
+        "manual_merge_ui": true
+      }
+    },
+    "ui_ux": {
+      "responsive": true,
+      "keyboard_navigable": true,
+      "aria_roles_labels": true,
+      "color_contrast": "WCAG AA",
+      "dark_mode": true,
+      "light_mode": true
+    },
+    "testing": {
+      "unit_tests": {
+        "coverage": ["encryption", "sync", "auth"],
+        "framework": "Jest"
+      },
+      "integration_tests": {
+        "coverage": ["API", "UI flows"],
+        "framework": "Jest + supertest"
+      },
+      "e2e_tests": {
+        "coverage": ["sign-up", "sign-in", "create/edit entry", "offline editing", "sync"],
+        "framework": "Playwright"
+      },
+      "accessibility_tests": {
+        "tool": "axe-core"
+      }
+    },
+    "security": {
+      "secure_defaults": {
+        "csp_header": true,
+        "secure_cookies": true,
+        "x_frame_options": true,
+        "hsts": true
+      },
+      "xss_prevention": {
+        "content_sanitization": true,
+        "secure_markdown_renderer": true,
+        "whitelist_only": true
+      },
+      "logging": {
+        "no_plaintext_content": true,
+        "no_pii": true,
+        "redaction": true
+      },
+      "password_policy": {
+        "minimum_length": 12,
+        "entropy_requirement": true,
+        "strength_meter": true
+      },
+      "rate_limiting": {
+        "auth_endpoints": true,
+        "account_lockout": true,
+        "configurable_attempts": true
+      },
+      "file_validation": {
+        "image_types_only": true,
+        "max_size_enforcement": true,
+        "executable_rejection": true
+      },
+      "gdpr_compliance": {
+        "account_deletion": true,
+        "data_purge": true
+      }
+    },
+    "deployment": {
+      "docker": {
+        "frontend_dockerfile": true,
+        "backend_dockerfile": true,
+        "docker_compose": true
+      },
+      "cloud_deployment": {
+        "helm_chart": true,
+        "cloud_instructions": true
+      }
+    },
+    "documentation": {
+      "readme": {
+        "setup": true,
+        "environment_variables": true,
+        "encryption_model": true,
+        "recovery_caveats": true,
+        "privacy_security": true
+      },
+      "api_documentation": {
+        "format": "OpenAPI/Swagger",
+        "spec_file": true
+      },
+      "migration_guide": {
+        "local_to_synced": true,
+        "export_import": true
+      }
+    }
+  },
+  "security_requirements": {
+    "encryption": {
+      "never_store_unencrypted": true,
+      "client_side_only": true,
+      "server_handles_ciphertext_only": true,
+      "proven_cryptographic_primitives": true,
+      "no_custom_crypto": true
+    },
+    "key_management": {
+      "derivation": "scrypt",
+      "location": "client-side",
+      "never_sent_to_server": true,
+      "recovery_option": "optional passphrase with warnings"
+    },
+    "authentication": {
+      "password_hashing": "bcrypt (server), scrypt (client key derivation)",
+      "jwt_tokens": {
+        "short_lived": true,
+        "refresh_tokens": true,
+        "secure_storage": true
+      },
+      "rate_limiting": true,
+      "account_lockout": true
+    },
+    "data_protection": {
+      "no_plaintext_in_logs": true,
+      "no_pii_in_logs": true,
+      "gdpr_deletion": true,
+      "secure_headers": true
+    },
+    "third_party": {
+      "limit_trackers": true,
+      "analytics": {
+        "anonymized_only": true,
+        "opt_out": true
+      }
+    }
+  },
+  "api_spec": {
+    "base_url": "https://api.example.com/v1",
+    "authentication": {
+      "type": "JWT Bearer token",
+      "header": "Authorization: Bearer <token>"
+    },
+    "endpoints": {
+      "auth": {
+        "POST /auth/signup": {
+          "description": "Create a new user account",
+          "request_body": {
+            "email": "string (required)",
+            "password": "string (required, min 12 chars)",
+            "account_type": "enum: 'local' | 'cloud'"
+          },
+          "response": {
+            "201": {
+              "token": "string",
+              "refresh_token": "string",
+              "user_id": "string"
+            },
+            "400": "Validation error",
+            "409": "Email already exists",
+            "429": "Rate limit exceeded"
+          },
+          "example_curl": "curl -X POST https://api.example.com/v1/auth/signup -H 'Content-Type: application/json' -d '{\"email\":\"user@example.com\",\"password\":\"SecurePass123!\",\"account_type\":\"cloud\"}'"
+        },
+        "POST /auth/login": {
+          "description": "Authenticate user and receive JWT token",
+          "request_body": {
+            "email": "string (required)",
+            "password": "string (required)"
+          },
+          "response": {
+            "200": {
+              "token": "string",
+              "refresh_token": "string",
+              "expires_in": "number (seconds)"
+            },
+            "401": "Invalid credentials",
+            "429": "Rate limit exceeded",
+            "423": "Account locked"
+          },
+          "example_curl": "curl -X POST https://api.example.com/v1/auth/login -H 'Content-Type: application/json' -d '{\"email\":\"user@example.com\",\"password\":\"SecurePass123!\"}'"
+        },
+        "POST /auth/refresh": {
+          "description": "Refresh access token using refresh token",
+          "request_body": {
+            "refresh_token": "string (required)"
+          },
+          "response": {
+            "200": {
+              "token": "string",
+              "expires_in": "number (seconds)"
+            },
+            "401": "Invalid refresh token"
+          }
+        },
+        "POST /auth/request-password-reset": {
+          "description": "Request password reset email",
+          "request_body": {
+            "email": "string (required)"
+          },
+          "response": {
+            "200": {
+              "message": "Reset email sent"
+            },
+            "404": "Email not found (for security, same response)"
+          }
+        },
+        "POST /auth/reset-password": {
+          "description": "Reset password using token from email",
+          "request_body": {
+            "token": "string (required)",
+            "new_password": "string (required, min 12 chars)"
+          },
+          "response": {
+            "200": {
+              "message": "Password reset successful"
+            },
+            "400": "Invalid or expired token"
+          }
+        },
+        "POST /auth/passwordless/request": {
+          "description": "Request passwordless login code",
+          "request_body": {
+            "email": "string (required)"
+          },
+          "response": {
+            "200": {
+              "message": "Code sent to email"
+            }
+          }
+        },
+        "POST /auth/passwordless/verify": {
+          "description": "Verify passwordless code and receive token",
+          "request_body": {
+            "email": "string (required)",
+            "code": "string (required)"
+          },
+          "response": {
+            "200": {
+              "token": "string",
+              "refresh_token": "string"
+            },
+            "401": "Invalid code"
+          }
+        }
+      },
+      "entries": {
+        "GET /entries": {
+          "description": "List entries with optional filters",
+          "query_parameters": {
+            "since": "string (ISO timestamp, optional)",
+            "tag": "string (optional)",
+            "q": "string (search query, optional)",
+            "limit": "number (default: 50, max: 100)",
+            "offset": "number (default: 0)"
+          },
+          "response": {
+            "200": {
+              "entries": [
+                {
+                  "id": "string",
+                  "encrypted_content": "string (base64)",
+                  "encrypted_metadata": "string (base64)",
+                  "size": "number",
+                  "created_at": "string (ISO timestamp)",
+                  "updated_at": "string (ISO timestamp)"
+                }
+              ],
+              "total": "number",
+              "limit": "number",
+              "offset": "number"
+            }
+          },
+          "example_curl": "curl -X GET 'https://api.example.com/v1/entries?tag=work&limit=20' -H 'Authorization: Bearer <token>'"
+        },
+        "POST /entries": {
+          "description": "Create a new encrypted entry",
+          "request_body": {
+            "encrypted_content": "string (base64, required)",
+            "encrypted_metadata": "string (base64, required)",
+            "size": "number (required)"
+          },
+          "response": {
+            "201": {
+              "id": "string",
+              "created_at": "string (ISO timestamp)"
+            },
+            "400": "Validation error"
+          },
+          "example_curl": "curl -X POST https://api.example.com/v1/entries -H 'Authorization: Bearer <token>' -H 'Content-Type: application/json' -d '{\"encrypted_content\":\"<base64>\",\"encrypted_metadata\":\"<base64>\",\"size\":1024}'"
+        },
+        "GET /entries/:id": {
+          "description": "Get a specific entry",
+          "response": {
+            "200": {
+              "id": "string",
+              "encrypted_content": "string (base64)",
+              "encrypted_metadata": "string (base64)",
+              "size": "number",
+              "created_at": "string (ISO timestamp)",
+              "updated_at": "string (ISO timestamp)"
+            },
+            "404": "Entry not found"
+          }
+        },
+        "PUT /entries/:id": {
+          "description": "Update an entry",
+          "request_body": {
+            "encrypted_content": "string (base64, required)",
+            "encrypted_metadata": "string (base64, required)",
+            "size": "number (required)"
+          },
+          "response": {
+            "200": {
+              "id": "string",
+              "updated_at": "string (ISO timestamp)"
+            },
+            "404": "Entry not found"
+          }
+        },
+        "DELETE /entries/:id": {
+          "description": "Delete an entry",
+          "response": {
+            "204": "No content",
+            "404": "Entry not found"
+          }
+        }
+      },
+      "attachments": {
+        "POST /attachments": {
+          "description": "Upload encrypted attachment",
+          "request_body": {
+            "entry_id": "string (required)",
+            "encrypted_blob": "file (multipart/form-data, required)",
+            "mime_type": "string (required)",
+            "size": "number (required)"
+          },
+          "response": {
+            "201": {
+              "id": "string",
+              "entry_id": "string",
+              "size": "number",
+              "mime_type": "string",
+              "created_at": "string (ISO timestamp)"
+            },
+            "400": "Validation error",
+            "413": "File too large"
+          }
+        },
+        "GET /attachments/:id": {
+          "description": "Download encrypted attachment",
+          "response": {
+            "200": {
+              "content_type": "application/octet-stream",
+              "body": "encrypted blob (binary)"
+            },
+            "404": "Attachment not found"
+          }
+        }
+      },
+      "sync": {
+        "GET /sync/changes": {
+          "description": "Get incremental changes since token",
+          "query_parameters": {
+            "since": "string (sync token, optional)"
+          },
+          "response": {
+            "200": {
+              "changes": [
+                {
+                  "entry_id": "string",
+                  "action": "enum: 'create' | 'update' | 'delete'",
+                  "timestamp": "string (ISO timestamp)"
+                }
+              ],
+              "sync_token": "string"
+            }
+          }
+        },
+        "POST /sync/ack": {
+          "description": "Acknowledge sync completion",
+          "request_body": {
+            "entry_ids": ["string"],
+            "sync_token": "string"
+          },
+          "response": {
+            "200": {
+              "message": "Sync acknowledged"
+            }
+          }
+        }
+      },
+      "account": {
+        "DELETE /account": {
+          "description": "Delete account and all data (GDPR)",
+          "response": {
+            "204": "No content",
+            "401": "Unauthorized"
+          }
+        }
+      }
+    },
+    "encrypted_payload_schema": {
+      "entry": {
+        "encrypted_content": {
+          "format": "base64 string",
+          "encryption": "AES-GCM",
+          "key_derivation": "scrypt from user password",
+          "includes": "entry text content, formatting, markdown"
+        },
+        "encrypted_metadata": {
+          "format": "base64 string",
+          "encryption": "AES-GCM",
+          "includes": "tags, mood, location, word_count, version_history"
+        },
+        "size": {
+          "type": "number",
+          "description": "Size in bytes of encrypted content"
+        }
+      },
+      "attachment": {
+        "encrypted_blob": {
+          "format": "binary",
+          "encryption": "AES-GCM",
+          "key_derivation": "same as entry encryption key",
+          "includes": "compressed/resized image data"
+        }
+      }
+    }
+  },
+  "acceptance_criteria": {
+    "local_storage": {
+      "description": "User can create account, create entries offline, and see them after reload",
+      "test_scenario": "1. Create local-only account, 2. Create 3 entries offline, 3. Reload browser, 4. Verify entries persist"
+    },
+    "encryption": {
+      "description": "When cloud sync enabled, entries stored encrypted on server; server cannot decrypt plain content",
+      "test_scenario": "1. Enable cloud sync, 2. Create entry, 3. Verify server stores only ciphertext, 4. Attempt decryption on server (should fail)"
+    },
+    "key_management": {
+      "description": "Passwords hashed securely; encryption keys derived client-side and not sent to server",
+      "test_scenario": "1. Sign up, 2. Verify password hash in database, 3. Verify encryption key never sent to server, 4. Verify client can decrypt"
+    },
+    "offline_sync": {
+      "description": "App operates offline and syncs without data loss; conflicts resolvable by user",
+      "test_scenario": "1. Create entry offline, 2. Edit same entry on another device, 3. Sync both, 4. Verify conflict resolution UI appears, 5. Resolve conflict"
+    },
+    "accessibility": {
+      "description": "UI meets accessibility basics and is responsive",
+      "test_scenario": "1. Run axe-core audit, 2. Test keyboard navigation, 3. Test screen reader, 4. Verify mobile responsiveness"
+    },
+    "testing": {
+      "description": "Automated tests run in CI and pass",
+      "test_scenario": "1. Run CI pipeline, 2. Verify all tests pass, 3. Verify coverage thresholds met"
+    }
+  },
+  "deliverables": {
+    "source_code": {
+      "repository": "Git repository with commit history",
+      "structure": "Monorepo with frontend, backend, shared packages"
+    },
+    "docker": {
+      "development": "docker-compose.yml for local dev",
+      "production": "Dockerfiles for frontend and backend"
+    },
+    "api_documentation": {
+      "format": "OpenAPI/Swagger spec",
+      "file": "docs/api/openapi.yaml"
+    },
+    "readme": {
+      "sections": [
+        "Quickstart guide",
+        "Architecture overview",
+        "Security model explanation",
+        "Recovery caveats",
+        "Privacy/security considerations",
+        "Environment variables",
+        "Development setup"
+      ]
+    },
+    "test_suite": {
+      "unit_tests": "Jest tests for core logic",
+      "integration_tests": "API and database tests",
+      "e2e_tests": "Playwright tests for user flows",
+      "ci_config": ".github/workflows/ci.yml"
+    },
+    "demo": {
+      "format": "Video or GIFs",
+      "flows": [
+        "Sign-up",
+        "Create entry",
+        "Offline editing",
+        "Sync",
+        "Export/import"
+      ]
+    }
+  },
+  "tests": {
+    "unit": {
+      "encryption": {
+        "key_derivation": "scrypt with various parameters",
+        "aes_gcm_encryption": "Encrypt/decrypt round-trip",
+        "salt_generation": "Unique salts per operation"
+      },
+      "sync": {
+        "conflict_resolution": "Last-write-wins logic",
+        "merge_detection": "Conflict detection algorithm"
+      },
+      "auth": {
+        "token_generation": "JWT creation and validation",
+        "password_hashing": "bcrypt hashing and verification"
+      }
+    },
+    "integration": {
+      "api": {
+        "auth_endpoints": "Sign-up, login, password reset",
+        "entry_endpoints": "CRUD operations",
+        "attachment_endpoints": "Upload and download",
+        "sync_endpoints": "Incremental sync"
+      },
+      "database": {
+        "migrations": "Schema creation and updates",
+        "queries": "CRUD operations",
+        "transactions": "Atomic operations"
+      }
+    },
+    "e2e": {
+      "auth_flow": {
+        "signup": "Create account, verify email",
+        "login": "Sign in with credentials",
+        "password_reset": "Request and complete reset"
+      },
+      "entry_flow": {
+        "create": "Create entry with rich text",
+        "edit": "Update entry content",
+        "delete": "Remove entry",
+        "search": "Search and filter entries"
+      },
+      "sync_flow": {
+        "offline_edit": "Create entry offline",
+        "sync": "Sync when online",
+        "conflict": "Handle sync conflicts"
+      },
+      "export_import": {
+        "export": "Export encrypted backup",
+        "import": "Import into fresh client"
+      }
+    },
+    "accessibility": {
+      "tool": "axe-core",
+      "checks": [
+        "ARIA labels and roles",
+        "Keyboard navigation",
+        "Color contrast (WCAG AA)",
+        "Screen reader compatibility"
+      ]
+    }
+  },
+  "timeline": {
+    "week_1_2": {
+      "description": "Architecture, auth, basic CRUD local-only, IndexedDB persistence, editor integration",
+      "deliverables": [
+        "Project structure",
+        "Authentication system",
+        "Local CRUD operations",
+        "Rich-text editor"
+      ]
+    },
+    "week_3_4": {
+      "description": "E2EE design, client-side crypto, encrypted export/import, attachment handling",
+      "deliverables": [
+        "Encryption service",
+        "Export/import functionality",
+        "Image attachment support"
+      ]
+    },
+    "week_5_6": {
+      "description": "Cloud sync backend API, secure auth tokens, offline sync & conflict resolution",
+      "deliverables": [
+        "Backend API endpoints",
+        "Sync service",
+        "Conflict resolution UI"
+      ]
+    },
+    "week_7": {
+      "description": "Tests, CI, accessibility fixes",
+      "deliverables": [
+        "Test suite",
+        "CI pipeline",
+        "Accessibility improvements"
+      ]
+    },
+    "week_8": {
+      "description": "Deployment configs, docs, demo",
+      "deliverables": [
+        "Docker configs",
+        "Documentation",
+        "Demo video/GIFs"
+      ]
+    }
+  },
+  "guardrails": {
+    "never_store_unencrypted": {
+      "rule": "Never store unencrypted diary content on server or in logs",
+      "enforcement": "Code review, automated tests, server-side validation"
+    },
+    "client_side_encryption": {
+      "rule": "All encryption/decryption must happen client-side; server handles only encrypted blobs",
+      "enforcement": "Architecture design, code review"
+    },
+    "proven_crypto": {
+      "rule": "Use proven cryptographic primitives and libraries; avoid custom crypto",
+      "libraries": ["Web Crypto API", "argon2-browser", "bcrypt"]
+    },
+    "third_party_tracking": {
+      "rule": "Limit third-party trackers and analytics; if used, only anonymized metrics with opt-out",
+      "enforcement": "Privacy policy, code review"
+    },
+    "recovery_warnings": {
+      "rule": "Provide clear UI warnings about recovery limitations (loss of encryption key = irrecoverable data)",
+      "enforcement": "UI/UX review, user testing"
+    },
+    "password_policy": {
+      "rule": "Enforce strong password policy (minimum length and entropy) with password strength meter",
+      "requirements": {
+        "minimum_length": 12,
+        "entropy_check": true,
+        "strength_meter": true
+      }
+    },
+    "rate_limiting": {
+      "rule": "Rate-limit auth endpoints and enforce account lockout after configurable failed attempts",
+      "enforcement": "express-rate-limit middleware, database tracking"
+    },
+    "dependency_management": {
+      "rule": "Keep dependencies up-to-date; include Dependabot or similar",
+      "tools": ["Dependabot", "npm audit", "Snyk"]
+    },
+    "file_validation": {
+      "rule": "For image attachments: enforce maximum size and scan file types; reject executables",
+      "enforcement": "Client-side and server-side validation"
+    },
+    "gdpr_compliance": {
+      "rule": "Ensure GDPR-like data deletion: user can request full account/data deletion",
+      "enforcement": "DELETE /account endpoint, database cleanup, object storage cleanup"
+    }
+  },
+  "scope_assumptions": {
+    "primary_identifier": "Email (no social logins by default)",
+    "metadata_storage": "Tags/metadata encrypted by default (privacy-first design)",
+    "multi_tenant": "Backend is multi-tenant, stores no identifying metadata, uses anonymized identifiers",
+    "user_sharing": "MVP supports single-user diaries only (no multi-user sharing/collaboration)"
+  },
+  "penetration_testing_checklist": {
+    "authentication": [
+      "Test for SQL injection in login",
+      "Test for brute force protection",
+      "Test JWT token manipulation",
+      "Test password reset token security"
+    ],
+    "authorization": [
+      "Test access to other users' entries",
+      "Test privilege escalation",
+      "Test API endpoint authorization"
+    ],
+    "encryption": [
+      "Verify encrypted content cannot be decrypted without key",
+      "Test key derivation security",
+      "Verify no plaintext in logs or database"
+    ],
+    "input_validation": [
+      "Test XSS in entry content",
+      "Test file upload vulnerabilities",
+      "Test API input validation"
+    ],
+    "infrastructure": [
+      "Test HTTPS enforcement",
+      "Test security headers",
+      "Test rate limiting effectiveness",
+      "Test CORS configuration"
+    ]
+  }
+}

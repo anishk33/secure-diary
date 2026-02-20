@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "lib": ["ES2022", "DOM"],
+    "strict": true,
+    "moduleResolution": "bundler",
+    "skipLibCheck": true,
+    "types": ["node"],
+    "baseUrl": ".",
+    "paths": {
+      "argon2-browser": ["../frontend/src/types/argon2-browser.d.ts"]
+    }
+  },
+  "include": ["unit/**/*.ts", "integration/**/*.ts", "e2e/**/*.ts"]
+}
+

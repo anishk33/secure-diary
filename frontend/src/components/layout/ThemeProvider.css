@@ -1,0 +1,54 @@
+/* Light theme (default) */
+:root {
+  --bg-color: #ffffff;
+  --bg-secondary: #f9fafb;
+  --bg-hover: #f3f4f6;
+  --surface-color: #ffffff;
+  --text-color: #111827;
+  --text-secondary: #6b7280;
+  --border-color: #e5e7eb;
+  --primary-color: #007bff;
+  --primary-hover: #0056b3;
+}
+
+/* Dark theme */
+[data-theme='dark'] {
+  --bg-color: #111827;
+  --bg-secondary: #1f2937;
+  --bg-hover: #374151;
+  --surface-color: #1f2937;
+  --text-color: #f9fafb;
+  --text-secondary: #d1d5db;
+  --border-color: #374151;
+  --primary-color: #3b82f6;
+  --primary-hover: #2563eb;
+}
+
+/* Ensure proper contrast for accessibility */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Focus indicators for keyboard navigation */
+*:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* Skip to main content link for screen readers */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--primary-color);
+  color: white;
+  padding: 8px;
+  text-decoration: none;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 0;
+}
